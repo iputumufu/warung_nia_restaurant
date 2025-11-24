@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Nia Restaurant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanalei&family=Playwrite+DE+SAS:wght@100..400&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            min-height: 200vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 15px 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar.scrolled {
+            background-color: #fff;
+            padding: 10px 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand img {
+            height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .navbar-brand img {
+            height: 35px;
+        }
+
+        .navbar-toggler {
+            border: none;
+            outline: none;
+            box-shadow: none;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-nav .nav-link {
+            color: #333;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #d32f2f;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d32f2f;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .lang {
+            font-weight: 600;
+            margin-left: 20px;
+        }
+
+        .lang .active {
+            color: #d32f2f;
+        }
+
+        .lang span {
+            color: #000;
+            margin: 0 6px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .lang span:hover {
+            color: #d32f2f;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-family: 'Playwrite DE SAS', cursive;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-family: 'Playwrite DE SAS', cursive;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            padding: 100px 20px;
+            background-color: #f9f9f9;
+        }
+
+        .welcome-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.8rem;
+            color: #d32f2f;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .welcome-title {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            font-family: 'Playwrite DE SAS', cursive;
+            color: #333;
+            letter-spacing: 5px;
+        }
+
+        .welcome-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .welcome-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .welcome-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .welcome-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            text-align: center;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-subtitle {
+            font-size: 1.5rem;
+            color: #d32f2f;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .menu-title {
+            font-size: 4rem;
+            margin-bottom: 60px;
+            font-family: 'Playwrite DE SAS', cursive;
+            color: #333;
+            letter-spacing: 8px;
+        }
+
+        .qr-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .qr-code {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .qr-image {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(45deg, #d32f2f, #f57c00);
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qr-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" fill="white" opacity="0.1"/><rect x="25" y="25" width="10" height="10" fill="white"/><rect x="65" y="25" width="10" height="10" fill="white"/><rect x="25" y="65" width="10" height="10" fill="white"/><rect x="45" y="45" width="10" height="10" fill="white"/></svg>');
+            background-size: cover;
+        }
+
+        .qr-text {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 300px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .qr-instruction {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* Horizontal Cards Section */
+        .horizontal-cards-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .horizontal-cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .horizontal-cards-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .horizontal-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .horizontal-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 280px;
+            max-width: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .horizontal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .horizontal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #d32f2f, #f57c00);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #d32f2f;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Blog Section */
+        .blog-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-title {
+            font-size: 3.5rem;
+            margin-bottom: 60px;
+            font-family: 'Playwrite DE SAS', cursive;
+            color: #333;
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .blog-post {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .blog-post:hover .blog-image img {
+            transform: scale(1.05);
+        }
+
+        .blog-content {
+            padding: 30px;
+        }
+
+        .blog-category {
+            font-size: 0.9rem;
+            color: #d32f2f;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .blog-post-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            gap: 12px;
+            color: #b71c1c;
+        }
+
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .load-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #d32f2f;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .load-more-btn:hover {
+            background-color: #b71c1c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        /* Reservation Section */
+        .reservation-section {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .reservation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .reservation-subtitle {
+            font-size: 1.5rem;
+            color: #d32f2f;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .reservation-title {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            font-family: 'Playwrite DE SAS', cursive;
+            color: #333;
+            letter-spacing: 5px;
+        }
+
+        .reservation-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .reservation-info {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .reservation-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .reservation-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .fast-response {
+            font-size: 1rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* WhatsApp Section */
+        .whatsapp-section {
+            background-color: #d32f2f;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .whatsapp-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .whatsapp-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .welcome-title, .menu-title, .reservation-title, .blog-title {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+            
+            .welcome-subtitle, .reservation-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .qr-section, .reservation-content {
+                gap: 40px;
+            }
+            
+            .qr-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .horizontal-cards, .blog-posts {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .horizontal-card {
+                min-width: 100%;
+                max-width: 100%;
+            }
+        }
+           .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: #d32f2f;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #d32f2f;
+        }
+        
+        .footer-section p {
+            line-height: 1.6;
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #d32f2f;
+            transform: translateX(5px);
+        }
+        
+        .footer-section .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .footer-section .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #bbb;
+        }
+        
+        .footer-section .contact-item i {
+            color: #d32f2f;
+            margin-top: 3px;
+        }
+        
+        .footer-section .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-section .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-section .social-links a:hover {
+            background-color: #d32f2f;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .footer-bottom p {
+            margin: 0;
+        }
+        
+        .tripadvisor-badge {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tripadvisor-badge .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .tripadvisor-badge .rating i {
+            color: #00af87;
+        }
+        
+        .tripadvisor-badge .ranking {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .tripadvisor-badge .reviews {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-section h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="images/waterboom-removebg-preview.png" alt="Warung Nia Logo">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="navbarMenu">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#menu">Our Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Gallery">Gallery</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Blog">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Contact">Contact Us</a></li>
+                    </ul>
+
+                    <div class="lang ms-lg-3">
+                        <span class="active">ENG</span> | <span>IND</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <div>
+                <h1>Warung Nia Restaurant</h1>
+                <p>Balinese Food and Pork Ribs In Seminyak</p>
+            </div>
+        </section>
+        
+        <section class="welcome-section">
+            <div class="welcome-container">
+                <div class="welcome-subtitle">Taste the best Balinese Food in Seminyak</div>
+                <div class="welcome-title">W E L C O M E</div>
+                
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <p>Warung Nia Seminyak, Balinese Food and Pork Ribs is located at the centre of Seminyak. The food is budget friendly and delicious, especially combined food with salads.</p>
+                        <p>The staff is quite helpful and disciplined as they had some kind of a team meeting when we were there and I found it quite exceptional in Bali.</p>
+                        <p>Warung Nia also give Balinese cooking classes.</p>
+                    </div>
+                    <div class="welcome-image">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Warung Nia Restaurant">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="menu-section">
+            <div class="menu-container">
+                <div class="menu-subtitle">Discover</div>
+                <div class="menu-title">M E N U</div>
+                
+                <div class="qr-section" id="menu">
+                    <div class="qr-code">
+                        <div class="qr-image">
+                            <i class="fas fa-qrcode" style="font-size: 80px; color: white; opacity: 0.9;"></i>
+                        </div>
+                        <h3 class="qr-text">SCAN TO VIEW OUR MENU</h3>
+                        <p class="qr-instruction">Scan this code with your phone's camera to view our menu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="horizontal-cards-section">
+            <div class="horizontal-cards-container">
+                <h2 class="horizontal-cards-title">Our Menu</h2>
+                <div class="horizontal-cards">
+                    <!-- Card 1 -->
+                    <div class="horizontal-card">
+                        <div class="card-icon">
+                            <i class="fas fa-drumstick-bite"></i>
+                        </div>
+                        <h3 class="card-title">PORK RIBS</h3>
+                        <p class="card-description">Succulent pork ribs with our special Balinese sauce, slow-cooked to perfection with traditional spices.</p>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="horizontal-card">
+                        <div class="card-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="card-title">SKEWER</h3>
+                        <p class="card-description">Traditional Balinese skewers with authentic flavors, grilled over charcoal for that smoky taste.</p>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="horizontal-card">
+                        <div class="card-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 class="card-title">SATAY</h3>
+                        <p class="card-description">Classic Indonesian satay with homemade peanut sauce, served with rice cakes and fresh vegetables.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="blog-section">
+            <div class="blog-container" id="Blog">
+                <h2 class="blog-title">B L O G</h2>
+                <div class="blog-posts">
+                    <!-- Blog Post 1 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Pork Ribs">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-category">AUTHENTIC INDONESIAN RESTAURANT IN SEMINYAK</div>
+                            <h3 class="blog-post-title">Pork Ribs Warung Nia Seminyak</h3>
+                            <p class="blog-excerpt">Grilled ribs is a food made from beef ribs, which has a perfect blend of sweet, spicy and savory flavors. Our special Balinese marinade makes these ribs incredibly tender and flavorful.</p>
+                            <a href="#" class="read-more">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 2 -->
+                    <div class="blog-post" id="Gallery">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Babi Guling">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-category">AUTHENTIC INDONESIAN RESTAURANT IN SEMINYAK</div>
+                            <h3 class="blog-post-title">Babi Guling Warung Nia Seminyak</h3>
+                            <p class="blog-excerpt">Babi Guling, a name that describes how it is grilled with a hand-turned grill placed over a fire. Babi guling is a traditional Balinese dish featuring succulent roasted pork with crispy skin.</p>
+                            <a href="#" class="read-more">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 3 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1555939611-0028d042fcec?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Pork Satay">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-category">BALINESE FOOD IN SEMINYAK</div>
+                            <h3 class="blog-post-title">Pork Satay Warung Nia Seminyak</h3>
+                            <p class="blog-excerpt">Satay is a very popular dish. Satay is a food made from meat which is cut into small pieces and skewered, then grilled over charcoal. Served with our special peanut sauce.</p>
+                            <a href="#" class="read-more">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 4 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1585937421612-70ca4d89d3d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Cooking Class">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-category">BALINESE COOKING CLASS</div>
+                            <h3 class="blog-post-title">One of the Best Activities Near the Airport</h3>
+                            <p class="blog-excerpt">Nia Cooking Class: One of the Best Activities Near the Airport When you think of Bali, the island's stunning beaches, vibrant culture, and delicious cuisine come to mind. At Warung Nia, we offer authentic Balinese cooking classes.</p>
+                            <a href="#" class="read-more">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 5 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Indonesian Food">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-category">BEST INDONESIAN FOOD IN SEMINYAK</div>
+                            <h3 class="blog-post-title">Authentic Indonesian Restaurant in Seminyak</h3>
+                            <p class="blog-excerpt">Warung Nia: An Authentic Indonesian Restaurant in Seminyak When it comes to culinary experiences, Seminyak is a hub of vibrant flavors and diverse dining options. Among these, Warung Nia stands out as a true gem.</p>
+                            <a href="#" class="read-more">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Blog Post 6 -->
+                    <div class="blog-post">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1563379091339-03246963d96f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Local Food">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-category">BALINESE FOOD IN SEMINYAK</div>
+                            <h3 class="blog-post-title">Best Local Food Seminyak – Warung Nia Seminyak</h3>
+                            <p class="blog-excerpt">Discovering the Best Local Food in Seminyak – Warung Nia Seminyak Warung Nia is indeed one of the best spots to experience authentic Balinese cuisine in the heart of Seminyak.</p>
+                            <a href="#" class="read-more">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="load-more-container">
+                    <button class="load-more-btn">
+                        <i class="fas fa-plus"></i> Load More Articles
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="reservation-section">
+            <div class="reservation-container">
+                <div class="reservation-subtitle">Reservation</div>
+                <div class="reservation-title">B O O K &nbsp; T A B L E</div>
+                
+                <div class="reservation-content" id="Contact">
+                    <div class="reservation-info">
+                        <h3 style="color: #333; margin-bottom: 30px; font-size: 1.8rem;">Make a Reservation</h3>
+                        <p style="color: #666; line-height: 1.6; margin-bottom: 25px;">
+                            Please chat directly via WhatsApp for table reservations and inquiries.
+                        </p>
+                        
+                        <a href="https://wa.me/6285777012377" class="whatsapp-link">
+                            <i class="fab fa-whatsapp"></i> +62 857-7701-2377
+                        </a>
+                        
+                        <p class="fast-response">(For Fast Response)</p>
+                    </div>
+                    
+                    <div class="reservation-image">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Restaurant Interior">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+    </main>
+
+ <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- About Section -->
+                <div class="footer-section">
+                    <h3>Warung Nia</h3>
+                    <p>An authentic Balinese restaurant in the heart of Seminyak, offering traditional flavors and warm hospitality. Experience the best of Balinese cuisine with our signature pork ribs and other local delicacies.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Location Section -->
+                <div class="footer-section">
+                    <h3>Location</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p>Kayu Aya Village, Inside Flea Market Seminyak</p>
+                                <p>(next to Oberoi Hotel) Bali, Indonesia</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <p><strong>Opening Hours:</strong></p>
+                                <p>Monday - Sunday: 10:00 AM - 10:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links Section -->
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Our Menu</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cooking Classes</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Tripadvisor Section -->
+                <div class="footer-section">
+                    <h3>Tripadvisor Reviews</h3>
+                    <div class="tripadvisor-badge">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>2,867 reviews</span>
+                        </div>
+                        <div class="ranking">#30 of 560 restaurants in Seminyak</div>
+                        <div class="reviews">
+                            <p>"Makan siang..."</p>
+                            <p>"Romantic!"</p>
+                            <p>"Enak dan murah!"</p>
+                            <p>"Recommended!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Warung Nia Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-1CmEf2cL3vYjJZ3f9k5D5U5p5z5p5p5p5p5p5p5p5p5p5p5p5p5p5p5p5p5p5p5p5" crossorigin="anonymous"></script>
+    <script>
+        // JavaScript untuk efek scroll pada navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // JavaScript untuk load more button
+        document.querySelector('.load-more-btn').addEventListener('click', function() {
+            alert('More blog posts would be loaded here in a real implementation!');
+        });
+    </script>
+</body>
+</html>
